@@ -90,12 +90,6 @@ def lorentz(x, I, x0, fwhm):
     return I*(fwhm/2)**2/((x-x0)**2+(fwhm/2)**2)
 
 
-#do wyrysowania rozkadu na histogramie
-def gauss(mu,sigma):
-    x=np.linspace(mu-4*sigma,mu+4*sigma,100)
-    y=(1/(sigma*np.sqrt(2*np.pi)))*np.exp(-0.5*((x-mu)/sigma)**2)
-    return x,y
-
 #zmiana napisów
 def ustaw_styl_wykresow():
     plt.rcParams.update(
@@ -128,3 +122,14 @@ def spectra2map(xy, z):
     np.searchsorted(xs, xy_widm[:, 0])] = z
 
     return xs, ys, z_map
+
+
+def mean_Raman_intensity_PL_all(parameters):
+    mean=np.mean(parameters)
+    std=np.std(parameters)
+    return mean,std
+
+def mean_Raman_center_FWHM(parameters):
+    mean=np.mean(parameters)
+    std=np.sqrt(np.std(parameters)**2+1.56**2/3)
+    return mean,std
