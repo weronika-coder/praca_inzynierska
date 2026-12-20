@@ -96,12 +96,15 @@ def ustaw_styl_wykresow():
     plt.rcParams.update(
         {
             "axes.titlesize": 16,
+            #"axes.titleweight": "bold",
             "axes.labelsize": 18,
+            #"axes.labelweight": "bold",
+            #"figure.titleweight": "bold",
             "xtick.labelsize": 16,
             "ytick.labelsize": 16,
             "legend.fontsize": 16,
             "figure.autolayout": True,
-            "legend.frameon": False, 
+            "legend.frameon": False,
         }
     )
 
@@ -134,3 +137,11 @@ def mean_Raman_center_FWHM(parameters):
     mean=np.mean(parameters)
     std=np.sqrt(np.std(parameters)**2+1.56**2/3)
     return mean,std
+
+
+
+def normowanie(x,u_x):
+    y=x/x[0]
+    u_y=y*np.sqrt((u_x/x)**2+(u_x[0]/x[0])**2)
+    u_y[0]=0
+    return y,u_y
